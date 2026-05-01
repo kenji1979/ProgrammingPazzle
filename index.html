@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ロボットとまほうの島</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">小学2年生向けプログラミングパズル</p>
+          <h1>ロボットとまほうの島</h1>
+          <p class="lead">
+            命令ブロックをならべて、ロボットをゴールまで案内しよう。
+            失敗しても何度でもやり直せます。
+          </p>
+        </div>
+        <div class="robot-card" aria-label="現在のロボット">
+          <div id="heroRobot" class="robot-preview">🤖</div>
+          <div>
+            <strong id="coinCount">0</strong>
+            <span>コイン</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="panel story-panel" aria-labelledby="stageTitle">
+          <div class="panel-heading">
+            <div>
+              <p id="areaName" class="eyebrow">はじまりの森</p>
+              <h2 id="stageTitle">森の宝箱</h2>
+            </div>
+            <button id="dailyButton" class="secondary-button" type="button">今日のパズル</button>
+          </div>
+          <p id="storyText" class="story-text"></p>
+          <div id="stageList" class="stage-list" aria-label="ステージ一覧"></div>
+        </section>
+
+        <section class="panel board-panel" aria-label="ゲーム盤">
+          <div id="statusMessage" class="status-message">命令をならべてスタートしよう。</div>
+          <div id="board" class="board" aria-live="polite"></div>
+          <div class="run-controls">
+            <button id="runButton" class="primary-button" type="button">スタート</button>
+            <button id="stopButton" class="secondary-button" type="button">ストップ</button>
+            <button id="resetButton" class="secondary-button" type="button">ならべ直す</button>
+            <button id="hintButton" class="secondary-button" type="button">ヒント</button>
+          </div>
+          <p id="hintText" class="hint-text"></p>
+        </section>
+
+        <section class="panel command-panel" aria-labelledby="commandTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ブロックをタップ</p>
+              <h2 id="commandTitle">命令づくり</h2>
+            </div>
+          </div>
+
+          <div id="palette" class="palette" aria-label="使える命令"></div>
+
+          <div class="program-heading">
+            <h3>ならべた命令</h3>
+            <span id="stepLimit"></span>
+          </div>
+          <ol id="programList" class="program-list" aria-label="ならべた命令"></ol>
+        </section>
+
+        <section class="panel reward-panel" aria-labelledby="rewardTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">つづけるしかけ</p>
+              <h2 id="rewardTitle">ごほうび</h2>
+            </div>
+          </div>
+
+          <div class="reward-grid">
+            <article>
+              <h3>着せ替え</h3>
+              <div id="costumeList" class="costume-list"></div>
+            </article>
+            <article>
+              <h3>スタンプ</h3>
+              <div id="stampList" class="stamp-list"></div>
+              <p id="streakText" class="small-text"></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel creator-panel" aria-labelledby="creatorTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">自分で作る</p>
+              <h2 id="creatorTitle">ミニ問題メーカー</h2>
+            </div>
+          </div>
+          <p class="small-text">
+            ボタンを選んでマスをタップすると、家族に出せる小さな問題を作れます。
+          </p>
+          <div class="creator-tools" role="group" aria-label="配置するもの">
+            <button class="tool-button active" data-tool="path" type="button">道</button>
+            <button class="tool-button" data-tool="wall" type="button">岩</button>
+            <button class="tool-button" data-tool="gem" type="button">宝</button>
+            <button class="tool-button" data-tool="start" type="button">ロボット</button>
+          </div>
+          <div id="creatorGrid" class="creator-grid" aria-label="問題作成グリッド"></div>
+          <button id="loadCustomButton" class="primary-button full-width" type="button">
+            この問題で遊ぶ
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
